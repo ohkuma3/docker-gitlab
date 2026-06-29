@@ -1,0 +1,54 @@
+# Logfile created on 2026-06-28 12:45:58 +0900 by logger.rb/v1.5.3
+[2026-06-28T12:45:59+09:00] INFO: Started Cinc Zero at chefzero://localhost:1 with repository at /opt/gitlab/embedded (One version per cookbook)
+[2026-06-28T12:45:59+09:00] INFO: *** Cinc Client 18.3.0 ***
+[2026-06-28T12:45:59+09:00] INFO: Platform: x86_64-linux
+[2026-06-28T12:45:59+09:00] INFO: Cinc-client pid: 29
+[2026-06-28T12:45:59+09:00] INFO: Setting the run_list to ["recipe[gitlab]"] from CLI options
+[2026-06-28T12:45:59+09:00] INFO: Run List is [recipe[gitlab]]
+[2026-06-28T12:45:59+09:00] INFO: Run List expands to [gitlab]
+[2026-06-28T12:45:59+09:00] INFO: Starting Cinc Client Run for 192.168.3.84
+[2026-06-28T12:45:59+09:00] INFO: Running start handlers
+[2026-06-28T12:45:59+09:00] INFO: Start handlers complete.
+[2026-06-28T12:46:00+09:00] INFO: Loading cookbooks [gitlab@0.0.1, package@0.1.0, logrotate@0.1.0, postgresql@0.1.0, redis@0.1.0, monitoring@0.1.0, registry@0.1.0, mattermost@0.1.0, consul@0.1.0, gitaly@0.1.0, praefect@0.1.0, gitlab-kas@0.1.0, gitlab-pages@0.1.0, letsencrypt@0.1.0, nginx@0.1.0, runit@5.1.7, acme@4.1.6, crond@0.1.0]
+[2026-06-28T12:46:01+09:00] INFO: Generating default secrets
+[2026-06-28T12:46:01+09:00] INFO: Generating /etc/gitlab/gitlab-secrets.json file
+[2026-06-28T12:46:01+09:00] INFO: directory[/etc/gitlab] mode changed to 775
+[2026-06-28T12:46:01+09:00] WARN: gitlab-rails does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] INFO: Skipped selecting an init system because it was explicitly disabled
+[2026-06-28T12:46:02+09:00] WARN: gitlab-shell does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: gitlab-sshd does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: logrotate does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: logrotate does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: puma does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: gitlab-rails does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: gitlab-shell does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: gitlab-workhorse does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: gitlab-pages does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: gitlab-kas does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: gitaly does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: mailroom does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: gitaly does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: gitlab-kas does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: puma does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: sidekiq does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: gitlab-workhorse does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: gitlab-exporter does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: redis-exporter does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: prometheus does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] WARN: alertmanager does not have a log_group or default logdir mode defined. Setting to 0700.
+[2026-06-28T12:46:02+09:00] INFO: directory[Create /var/log/gitlab] mode changed to 755
+[2026-06-28T12:46:03+09:00] INFO: directory[/var/log/gitlab/gitlab-rails] owner changed to 998
+[2026-06-28T12:46:03+09:00] INFO: directory[/var/log/gitlab/gitlab-rails] mode changed to 700
+[2026-06-28T12:46:03+09:00] INFO: Running queued delayed notifications before re-raising exception
+[2026-06-28T12:46:03+09:00] ERROR: Running exception handlers
+[2026-06-28T12:46:03+09:00] ERROR: Exception handlers complete
+[2026-06-28T12:46:03+09:00] FATAL: Stacktrace dumped to /opt/gitlab/embedded/cookbooks/cache/cinc-stacktrace.out
+[2026-06-28T12:46:03+09:00] FATAL: ---------------------------------------------------------------------------------------
+[2026-06-28T12:46:03+09:00] FATAL: PLEASE PROVIDE THE CONTENTS OF THE stacktrace.out FILE (above) IF YOU FILE A BUG REPORT
+[2026-06-28T12:46:03+09:00] FATAL: ---------------------------------------------------------------------------------------
+[2026-06-28T12:46:03+09:00] FATAL: Mixlib::ShellOut::ShellCommandFailed: storage_directory[/gitlab/backups] (gitlab::gitlab-rails line 104) had an error: Mixlib::ShellOut::ShellCommandFailed: ruby_block[directory resource: /gitlab/backups] (gitlab::gitlab-rails line 36) had an error: Mixlib::ShellOut::ShellCommandFailed: Expected process to exit with [0], but received '1'
+---- Begin output of chmod 00700 /gitlab/backups ----
+STDOUT: 
+STDERR: chmod: changing permissions of '/gitlab/backups': Operation not permitted
+---- End output of chmod 00700 /gitlab/backups ----
+Ran chmod 00700 /gitlab/backups returned 1

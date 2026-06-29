@@ -1,0 +1,47 @@
+services:
+  web:
+    image: gitlab/gitlab-ce:${GITLAB_IMAGE_TAG}
+    container_name: gitlab-ce
+    hostname: ${GITLAB_HOST}
+    restart: always
+    shm_size: "256m"
+
+    environment:
+      TZ: ${TZ}
+      USE_EXTERNAL_DB: ${USE_EXTERNAL_DB}
+      POSTGRESQL_HOST: ${POSTGRESQL_HOST}
+      POSTGRESQL_PORT: ${POSTGRESQL_PORT}
+      POSTGRESQL_USER: ${POSTGRESQL_USER}
+      POSTGRESQL_PASSWORD: ${POSTGRESQL_PASSWORD}
+      POSTGRESQL_DB: ${POSTGRESQL_DB}
+      GITLAB_OMNIBUS_CONFIG: >-
+        external_url 'http://${GITLAB_HOST}:${GITLAB_HTTP_PORT}';
+        gitlab_rails['gitlab_shell_ssh_port'] = ${GITLAB_SSH_PORT};
+        gitlab_rails['time_zone'] = '${TZ}';
+        gitlab_rails['backup_path'] = '/gitlab/backups';
+        if ENV['USE_EXTERNAL_DB'] == 'true'
+          postgresql['enable'] = false;
+          gitlab_rails['db_adapter'] = 'postgresql';
+          gitlab_rails['db_encoding'] = 'unicode';
+          gitlab_rails['db_host'] = ENV['POSTGRESQL_HOST'];
+          gitlab_rails['db_port'] = ENV['POSTGRESQL_PORT'].to_i;
+          gitlab_rails['db_username'] = ENV['POSTGRESQL_USER'];
+          gitlab_rails['db_password'] = ENV['POSTGRESQL_PASSWORD'];
+          gitlab_rails['db_database'] = ENV['POSTGRESQL_DB'];
+        end;
+
+    ports:
+      - "${GITLAB_HTTP_PORT}:${GITLAB_HTTP_PORT}"
+      - "${GITLAB_SSH_PORT}:22"
+
+    volumes:
+      - gitlab-config:/etc/gitlab
+      - gitlab-logs:/var/log/gitlab
+      - gitlab-data:/var/opt/gitlab
+      - gitlab-backups:/gitlab/backups
+
+volumes:
+  gitlab-config:
+  gitlab-logs:
+  gitlab-data:
+  gitlab-backups:
